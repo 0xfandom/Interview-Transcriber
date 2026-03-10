@@ -1,0 +1,263 @@
+{
+  "interview_id": "interview_0e6024c5",
+  "original_file": "interview_1773062299084.webm",
+  "transcribed_at": "2026-03-09T13:18:35.205789",
+  "language": "English",
+  "duration_seconds": 170.09,
+  "total_segments": 42,
+  "full_transcript": "Good morning, my name is Lavesh. Hey, hi, Lavesh. How are you? So let's start the interview. What is Git? Git is basically a version control system. It is basically used for maintaining code and code history. Also, it will provide a collaborative environment for making multiple developers to work on the same branch and same thing. One special feature of Delphi is that we can work locally, independent of the connections between the developers and after that we can post the code. What are your thoughts for data structure and algorithm? Basically the data structure and algorithm are the building blocks. Basically, we can say that the data we have, anything that could be digitally stored, the structure that we need to define for storing the data is data structure and to maintain that data and to process that data we have some algorithms so it is basic idea of DSA is storing the data and if someone is making their own product then will they want to decentralize their own ownership what is your opinion on this I think if I am going to build any product I would like to have it ownership but for making it trustworthy decentralization is good to have Sir, you are saying that all your transactions should be visible, i.e. all your money should be visible. Yes, what is the problem? If all the transactions are valid, then they can be visible. I can add one more thing, I just came to know that there are some chains that work as decentralization but still provide the privacy. So there are some chains that I can hide my transactions by maintaining the decentralization. So the private chains? Right. Types of chains? Yes. Okay. According to you, should I cheat in the interview? Yes, we cannot remember everything but to prove ourselves, it is important that we create a proper image in front of the interviewer. Cheating is good but it's not like that the era of computing is like we don't need to remember every concept. We need to have the ability to grasp the thing quickly. Clear and understood. Let's end this. What's your name? Right? Your name. You don't have to say my name. No, it's okay. Okay. My name is Mayank Yalav.",
+  "segments": [
+    {
+      "segment_id": 1,
+      "start": 0,
+      "end": 4,
+      "text": "Good morning, my name is Lavesh."
+    },
+    {
+      "segment_id": 2,
+      "start": 4,
+      "end": 6,
+      "text": "Hey, hi, Lavesh. How are you?"
+    },
+    {
+      "segment_id": 3,
+      "start": 6,
+      "end": 9,
+      "text": "So let's start the interview. What is Git?"
+    },
+    {
+      "segment_id": 4,
+      "start": 9,
+      "end": 13,
+      "text": "Git is basically a version control system."
+    },
+    {
+      "segment_id": 5,
+      "start": 13,
+      "end": 18,
+      "text": "It is basically used for maintaining code and code history."
+    },
+    {
+      "segment_id": 6,
+      "start": 18,
+      "end": 27,
+      "text": "Also, it will provide a collaborative environment for making multiple developers to work on the same branch and same thing."
+    },
+    {
+      "segment_id": 7,
+      "start": 27,
+      "end": 32,
+      "text": "One special feature of Delphi is that we can work locally,"
+    },
+    {
+      "segment_id": 8,
+      "start": 32.4,
+      "end": 36.04,
+      "text": "independent of the connections between the developers"
+    },
+    {
+      "segment_id": 9,
+      "start": 36.04,
+      "end": 38.4,
+      "text": "and after that we can post the code."
+    },
+    {
+      "segment_id": 10,
+      "start": 38.4,
+      "end": 43.16,
+      "text": "What are your thoughts for data structure and algorithm?"
+    },
+    {
+      "segment_id": 11,
+      "start": 43.16,
+      "end": 44.96,
+      "text": "Basically the data structure and algorithm"
+    },
+    {
+      "segment_id": 12,
+      "start": 44.96,
+      "end": 46.36,
+      "text": "are the building blocks."
+    },
+    {
+      "segment_id": 13,
+      "start": 46.36,
+      "end": 49.62,
+      "text": "Basically, we can say that the data we have,"
+    },
+    {
+      "segment_id": 14,
+      "start": 50.58,
+      "end": 54.04,
+      "text": "anything that could be digitally stored,"
+    },
+    {
+      "segment_id": 15,
+      "start": 54.04,
+      "end": 59.94,
+      "text": "the structure that we need to define for storing the data is data structure and to maintain"
+    },
+    {
+      "segment_id": 16,
+      "start": 59.94,
+      "end": 67.54,
+      "text": "that data and to process that data we have some algorithms so it is basic idea of DSA"
+    },
+    {
+      "segment_id": 17,
+      "start": 67.54,
+      "end": 74.54,
+      "text": "is storing the data and if someone is making their own product then will they want to decentralize"
+    },
+    {
+      "segment_id": 18,
+      "start": 74.54,
+      "end": 93.21,
+      "text": "their own ownership what is your opinion on this I think if I am going to build any product I would like to have it ownership but for making it trustworthy decentralization is good to have"
+    },
+    {
+      "segment_id": 19,
+      "start": 93.21,
+      "end": 99.21,
+      "text": "Sir, you are saying that all your transactions should be visible, i.e. all your money should be visible."
+    },
+    {
+      "segment_id": 20,
+      "start": 99.21,
+      "end": 105.21,
+      "text": "Yes, what is the problem? If all the transactions are valid, then they can be visible."
+    },
+    {
+      "segment_id": 21,
+      "start": 105.21,
+      "end": 116.21,
+      "text": "I can add one more thing, I just came to know that there are some chains that work as decentralization but still provide the privacy."
+    },
+    {
+      "segment_id": 22,
+      "start": 116.21,
+      "end": 121.21,
+      "text": "So there are some chains that I can hide my transactions by maintaining the decentralization."
+    },
+    {
+      "segment_id": 23,
+      "start": 121.21,
+      "end": 122.21,
+      "text": "So the private chains?"
+    },
+    {
+      "segment_id": 24,
+      "start": 122.21,
+      "end": 123.21,
+      "text": "Right."
+    },
+    {
+      "segment_id": 25,
+      "start": 123.21,
+      "end": 124.21,
+      "text": "Types of chains?"
+    },
+    {
+      "segment_id": 26,
+      "start": 124.21,
+      "end": 125.21,
+      "text": "Yes."
+    },
+    {
+      "segment_id": 27,
+      "start": 125.21,
+      "end": 126.21,
+      "text": "Okay."
+    },
+    {
+      "segment_id": 28,
+      "start": 126.21,
+      "end": 133.21,
+      "text": "According to you, should I cheat in the interview?"
+    },
+    {
+      "segment_id": 29,
+      "start": 133.21,
+      "end": 144.17,
+      "text": "Yes, we cannot remember everything but to prove ourselves, it is important that we create"
+    },
+    {
+      "segment_id": 30,
+      "start": 144.17,
+      "end": 147.73,
+      "text": "a proper image in front of the interviewer."
+    },
+    {
+      "segment_id": 31,
+      "start": 147.73,
+      "end": 154.29,
+      "text": "Cheating is good but it's not like that the era of computing is like we don't need to"
+    },
+    {
+      "segment_id": 32,
+      "start": 154.29,
+      "end": 156.23,
+      "text": "remember every concept."
+    },
+    {
+      "segment_id": 33,
+      "start": 156.23,
+      "end": 160.45,
+      "text": "We need to have the ability to grasp the thing quickly."
+    },
+    {
+      "segment_id": 34,
+      "start": 160.45,
+      "end": 161.63,
+      "text": "Clear and understood."
+    },
+    {
+      "segment_id": 35,
+      "start": 161.63,
+      "end": 162.27,
+      "text": "Let's end this."
+    },
+    {
+      "segment_id": 36,
+      "start": 162.35,
+      "end": 162.83,
+      "text": "What's your name?"
+    },
+    {
+      "segment_id": 37,
+      "start": 163.73,
+      "end": 163.95,
+      "text": "Right?"
+    },
+    {
+      "segment_id": 38,
+      "start": 164.33,
+      "end": 164.93,
+      "text": "Your name."
+    },
+    {
+      "segment_id": 39,
+      "start": 165.25,
+      "end": 166.13,
+      "text": "You don't have to say my name."
+    },
+    {
+      "segment_id": 40,
+      "start": 166.89,
+      "end": 167.73,
+      "text": "No, it's okay."
+    },
+    {
+      "segment_id": 41,
+      "start": 168.15,
+      "end": 168.39,
+      "text": "Okay."
+    },
+    {
+      "segment_id": 42,
+      "start": 168.65,
+      "end": 170.09,
+      "text": "My name is Mayank Yalav."
+    }
+  ]
+}

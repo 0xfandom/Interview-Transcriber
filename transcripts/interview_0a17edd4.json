@@ -1,0 +1,119 @@
+{
+  "interview_id": "interview_0a17edd4",
+  "original_file": "EarningsCall.wav",
+  "transcribed_at": "2026-03-10T05:46:27.053595",
+  "language": "English",
+  "duration_seconds": 174.42,
+  "total_segments": 18,
+  "full_transcript": "Good afternoon, everyone, and welcome to FinTech Plus Sync's second quarter 2023 earnings call. I'm John Doe, CEO of FinTech Plus. We've had a stellar Q2 with a revenue of $125 million, a 25% increase year over year. Our gross profit margin stands at a solid 58%, due in part to cost efficiencies gained from our scalable business model. Our EBITDA has surged to $37.5 million, translating to a remarkable 30% EBITDA margin. Our net income for the quarter rose to $16 million, which is a noteworthy increase from $10 million in Q2 2022. Our total addressable market has grown substantially, thanks to the expansion of our high-yield savings product line and the new RoboAdvisor platform. We've been diversifying our asset-backed securities portfolio, investing heavily in collateralized debt obligations and residential mortgage-backed securities. We've also invested $25 million in AAA-rated corporate bonds, enhancing our risk-adjusted returns. As for our balance sheet total assets reached billion with total liabilities at million leaving us with a solid equity base of million Our debt ratio stands at 1 a healthy figure considering our expansionary phase We continue to see substantial organic user growth with customer acquisition cost dropping by 15% and lifetime value growing by 25%. Our LTV CAC ratio is at an impressive 3.5x. In terms of risk management, we have a value at risk model in place with a 99% confidence level indicating that our maximum loss will not exceed $5 million in the next trading day. We've adopted a conservative approach to managing our leverage and have a healthy tier one capital ratio of 12.5%. Our forecast for the coming quarter is positive. We expect revenue to be around $135 million and 8% quarter-over-quarter growth, driven primarily by our cutting-edge blockchain solutions and AI-driven predictive analytics. We're also excited about the upcoming IPO of our fintech subsidiary, PayPlus, which we expect to raise $200 million, significantly bolstering our liquidity and paving the way for aggressive growth strategies. We thank our shareholders for their continued faith in us, and we look forward to an even more successful Q3. Thank you so much.",
+  "segments": [
+    {
+      "segment_id": 1,
+      "start": 0.26,
+      "end": 6.6,
+      "text": "Good afternoon, everyone, and welcome to FinTech Plus Sync's second quarter 2023 earnings call."
+    },
+    {
+      "segment_id": 2,
+      "start": 7.22,
+      "end": 9.64,
+      "text": "I'm John Doe, CEO of FinTech Plus."
+    },
+    {
+      "segment_id": 3,
+      "start": 10.46,
+      "end": 17.86,
+      "text": "We've had a stellar Q2 with a revenue of $125 million, a 25% increase year over year."
+    },
+    {
+      "segment_id": 4,
+      "start": 18.74,
+      "end": 26.34,
+      "text": "Our gross profit margin stands at a solid 58%, due in part to cost efficiencies gained from our scalable business model."
+    },
+    {
+      "segment_id": 5,
+      "start": 26.34,
+      "end": 35.68,
+      "text": "Our EBITDA has surged to $37.5 million, translating to a remarkable 30% EBITDA margin."
+    },
+    {
+      "segment_id": 6,
+      "start": 36.1,
+      "end": 43.82,
+      "text": "Our net income for the quarter rose to $16 million, which is a noteworthy increase from $10 million in Q2 2022."
+    },
+    {
+      "segment_id": 7,
+      "start": 44.6,
+      "end": 53.62,
+      "text": "Our total addressable market has grown substantially, thanks to the expansion of our high-yield savings product line and the new RoboAdvisor platform."
+    },
+    {
+      "segment_id": 8,
+      "start": 54.6,
+      "end": 64.76,
+      "text": "We've been diversifying our asset-backed securities portfolio, investing heavily in collateralized debt obligations and residential mortgage-backed securities."
+    },
+    {
+      "segment_id": 9,
+      "start": 65.22,
+      "end": 71.18,
+      "text": "We've also invested $25 million in AAA-rated corporate bonds, enhancing our risk-adjusted returns."
+    },
+    {
+      "segment_id": 10,
+      "start": 71.18,
+      "end": 99.5,
+      "text": "As for our balance sheet total assets reached billion with total liabilities at million leaving us with a solid equity base of million Our debt ratio stands at 1 a healthy figure considering our expansionary phase We continue to see substantial organic user growth with customer acquisition cost dropping"
+    },
+    {
+      "segment_id": 11,
+      "start": 99.5,
+      "end": 111.76,
+      "text": "by 15% and lifetime value growing by 25%. Our LTV CAC ratio is at an impressive 3.5x."
+    },
+    {
+      "segment_id": 12,
+      "start": 113.04,
+      "end": 126.56,
+      "text": "In terms of risk management, we have a value at risk model in place with a 99% confidence level indicating that our maximum loss will not exceed $5 million in the next trading day."
+    },
+    {
+      "segment_id": 13,
+      "start": 126.88,
+      "end": 135.14,
+      "text": "We've adopted a conservative approach to managing our leverage and have a healthy tier one capital ratio of 12.5%."
+    },
+    {
+      "segment_id": 14,
+      "start": 135.14,
+      "end": 139.74,
+      "text": "Our forecast for the coming quarter is positive."
+    },
+    {
+      "segment_id": 15,
+      "start": 139.74,
+      "end": 151.02,
+      "text": "We expect revenue to be around $135 million and 8% quarter-over-quarter growth, driven primarily by our cutting-edge blockchain solutions and AI-driven predictive analytics."
+    },
+    {
+      "segment_id": 16,
+      "start": 152.38,
+      "end": 166.06,
+      "text": "We're also excited about the upcoming IPO of our fintech subsidiary, PayPlus, which we expect to raise $200 million, significantly bolstering our liquidity and paving the way for aggressive growth strategies."
+    },
+    {
+      "segment_id": 17,
+      "start": 166.06,
+      "end": 172.88,
+      "text": "We thank our shareholders for their continued faith in us, and we look forward to an even more successful Q3."
+    },
+    {
+      "segment_id": 18,
+      "start": 173.54,
+      "end": 174.42,
+      "text": "Thank you so much."
+    }
+  ]
+}

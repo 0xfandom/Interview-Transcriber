@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="theme-color" content="#0a0a0a"/>
+  <title>Interview Recorder</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg:        #0a0a0a;
+      --surface:   #111111;
+      --border:    #222222;
+      --accent:    #e8ff00;
+      --red:       #ff3b3b;
+      --text:      #f0f0f0;
+      --muted:     #555555;
+      --success:   #00ff88;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', monospace;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      padding: 32px 24px;
+      gap: 0;
+    }
+    .screen.active { display: flex; }
+
+    /* ── IDLE SCREEN ── */
+    #screen-idle .label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+
+    #screen-idle .title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    #screen-idle .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 64px;
+      max-width: 260px;
+    }
+
+    .record-btn {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .record-btn::before {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .record-btn .dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--red);
+      transition: all 0.2s ease;
+    }
+
+    .record-btn:active .dot {
+      transform: scale(0.9);
+    }
+
+    .record-btn:active {
+      border-color: var(--red);
+    }
+
+    #screen-idle .hint {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── RECORDING SCREEN ── */
+    #screen-recording {
+      gap: 0;
+    }
+
+    .recording-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 60px;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .rec-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .timer {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 72px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .timer-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 80px;
+    }
+
+    /* waveform bars */
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 48px;
+      margin-bottom: 80px;
+    }
+
+    .waveform .bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0.7;
+      animation: wave 0.8s ease-in-out infinite;
+    }
+
+    .waveform .bar:nth-child(1)  { animation-delay: 0.0s; }
+    .waveform .bar:nth-child(2)  { animation-delay: 0.1s; }
+    .waveform .bar:nth-child(3)  { animation-delay: 0.2s; }
+    .waveform .bar:nth-child(4)  { animation-delay: 0.3s; }
+    .waveform .bar:nth-child(5)  { animation-delay: 0.15s; }
+    .waveform .bar:nth-child(6)  { animation-delay: 0.05s; }
+    .waveform .bar:nth-child(7)  { animation-delay: 0.25s; }
+    .waveform .bar:nth-child(8)  { animation-delay: 0.35s; }
+    .waveform .bar:nth-child(9)  { animation-delay: 0.1s; }
+    .waveform .bar:nth-child(10) { animation-delay: 0.2s; }
+    .waveform .bar:nth-child(11) { animation-delay: 0.0s; }
+    .waveform .bar:nth-child(12) { animation-delay: 0.3s; }
+
+    @keyframes wave {
+      0%, 100% { height: 6px;  opacity: 0.4; }
+      50%       { height: 36px; opacity: 1;   }
+    }
+
+    .stop-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stop-btn .square {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .stop-btn:active {
+      border-color: var(--text);
+      transform: scale(0.95);
+    }
+
+    /* ── UPLOADING SCREEN ── */
+    #screen-uploading .upload-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .progress-track {
+      width: 200px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s ease;
+      animation: progress-indeterminate 1.5s ease-in-out infinite;
+    }
+
+    @keyframes progress-indeterminate {
+      0%   { width: 0%;   margin-left: 0%; }
+      50%  { width: 60%;  margin-left: 20%; }
+      100% { width: 0%;   margin-left: 100%; }
+    }
+
+    #screen-uploading .upload-status {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── DONE SCREEN ── */
+    #screen-done .check {
+      font-size: 48px;
+      margin-bottom: 24px;
+    }
+
+    #screen-done .done-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--success);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    #screen-done .done-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 48px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 40px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-row:last-child { border-bottom: none; }
+
+    .meta-key {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .new-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 32px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .new-btn:active { opacity: 0.8; }
+
+    /* ── ERROR SCREEN ── */
+    #screen-error .err-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    #screen-error .err-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    #screen-error .err-msg {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 280px;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IDLE -->
+  <div class="screen active" id="screen-idle">
+    <div class="label">Interview Recorder</div>
+    <div class="title">Ready to record</div>
+    <div class="subtitle">Tap the button before your interview starts. Recording happens in the background.</div>
+    <div class="record-btn" id="startBtn">
+      <div class="dot"></div>
+    </div>
+    <div class="hint">TAP TO START</div>
+  </div>
+
+  <!-- RECORDING -->
+  <div class="screen" id="screen-recording">
+    <div class="recording-header">
+      <div class="rec-dot"></div>
+      <div class="rec-label">Recording</div>
+    </div>
+    <div class="timer" id="timer">00:00</div>
+    <div class="timer-label">elapsed</div>
+    <div class="waveform" id="waveform">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+    <div class="stop-btn" id="stopBtn">
+      <div class="square"></div>
+    </div>
+  </div>
+
+  <!-- UPLOADING -->
+  <div class="screen" id="screen-uploading">
+    <div class="upload-title">Uploading</div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="upload-status" id="uploadStatus">Preparing audio...</div>
+  </div>
+
+  <!-- DONE -->
+  <div class="screen" id="screen-done">
+    <div class="check">✦</div>
+    <div class="done-title">Transcript Ready</div>
+    <div class="done-sub">Your interview has been transcribed and saved to the server.</div>
+    <div class="meta-card">
+      <div class="meta-row">
+        <span class="meta-key">Duration</span>
+        <span class="meta-val" id="meta-duration">—</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Segments</span>
+        <span class="meta-val" id="meta-segments">—</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Language</span>
+        <span class="meta-val" id="meta-language">—</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">ID</span>
+        <span class="meta-val" id="meta-id" style="font-size:10px">—</span>
+      </div>
+    </div>
+    <button class="new-btn" id="newBtn">New Recording</button>
+  </div>
+
+  <!-- ERROR -->
+  <div class="screen" id="screen-error">
+    <div class="err-icon">⚠</div>
+    <div class="err-title">Something went wrong</div>
+    <div class="err-msg" id="errMsg">Unknown error.</div>
+    <button class="new-btn" id="retryBtn">Try Again</button>
+  </div>
+
+<script>
+  // ── Screen management ──────────────────────────────────────────────────────
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+  }
+
+  // ── Timer ──────────────────────────────────────────────────────────────────
+  let timerInterval = null;
+  let elapsedSeconds = 0;
+
+  function startTimer() {
+    elapsedSeconds = 0;
+    timerInterval  = setInterval(() => {
+      elapsedSeconds++;
+      const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const s = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+  }
+
+  // ── MediaRecorder ──────────────────────────────────────────────────────────
+  let mediaRecorder = null;
+  let audioChunks   = [];
+
+  document.getElementById('startBtn').addEventListener('click', async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks  = [];
+      mediaRecorder = new MediaRecorder(stream, { mimeType: getSupportedMimeType() });
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        uploadRecording();
+      };
+
+      mediaRecorder.start(1000); // collect data every 1s
+      startTimer();
+      showScreen('recording');
+
+    } catch (err) {
+      showError('Microphone access denied. Please allow mic access and try again.');
+    }
+  });
+
+  document.getElementById('stopBtn').addEventListener('click', () => {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      stopTimer();
+      mediaRecorder.stop();
+      showScreen('uploading');
+    }
+  });
+
+  // ── Get best supported audio format ───────────────────────────────────────
+  function getSupportedMimeType() {
+    const types = [
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/ogg;codecs=opus',
+      'audio/mp4',
+    ];
+    for (const type of types) {
+      if (MediaRecorder.isTypeSupported(type)) return type;
+    }
+    return '';
+  }
+
+  function getFileExtension(mimeType) {
+    if (mimeType.includes('webm')) return 'webm';
+    if (mimeType.includes('ogg'))  return 'ogg';
+    if (mimeType.includes('mp4'))  return 'mp4';
+    return 'webm';
+  }
+
+  // ── Upload ─────────────────────────────────────────────────────────────────
+  async function uploadRecording() {
+    document.getElementById('uploadStatus').textContent = 'Preparing audio...';
+
+    const mimeType = mediaRecorder.mimeType || 'audio/webm';
+    const ext      = getFileExtension(mimeType);
+    const blob     = new Blob(audioChunks, { type: mimeType });
+    const filename = `interview_${Date.now()}.${ext}`;
+
+    document.getElementById('uploadStatus').textContent = `Uploading ${(blob.size / 1024 / 1024).toFixed(1)} MB...`;
+
+    const formData = new FormData();
+    formData.append('file', blob, filename);
+
+    try {
+      const response = await fetch('/transcribe', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.detail || `Server error ${response.status}`);
+      }
+
+      document.getElementById('uploadStatus').textContent = 'Transcribing...';
+
+      const result = await response.json();
+      showResult(result);
+
+    } catch (err) {
+      showError(err.message || 'Upload failed. Check your connection and try again.');
+    }
+  }
+
+  // ── Show result ────────────────────────────────────────────────────────────
+  function showResult(data) {
+    const duration = data.duration_seconds;
+    const mins     = Math.floor(duration / 60);
+    const secs     = Math.round(duration % 60);
+
+    document.getElementById('meta-duration').textContent  = `${mins}m ${secs}s`;
+    document.getElementById('meta-segments').textContent  = data.total_segments ?? data.segments?.length ?? '—';
+    document.getElementById('meta-language').textContent  = (data.language || 'auto').toUpperCase();
+    document.getElementById('meta-id').textContent        = data.interview_id;
+
+    showScreen('done');
+  }
+
+  // ── Error ──────────────────────────────────────────────────────────────────
+  function showError(msg) {
+    document.getElementById('errMsg').textContent = msg;
+    showScreen('error');
+  }
+
+  // ── Reset ──────────────────────────────────────────────────────────────────
+  function reset() {
+    audioChunks   = [];
+    mediaRecorder = null;
+    elapsedSeconds = 0;
+    document.getElementById('timer').textContent = '00:00';
+    showScreen('idle');
+  }
+
+  document.getElementById('newBtn').addEventListener('click', reset);
+  document.getElementById('retryBtn').addEventListener('click', reset);
+</script>
+</body>
+</html>
